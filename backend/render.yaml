@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pii-redaction-api
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      python -m spacy download en_core_web_lg
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 300
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
